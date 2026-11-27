@@ -145,11 +145,11 @@
   },
   {
     "id": "gallery-018",
-    "category": "webinar",
-    "title": "Webinar",
+    "category": "speech",
+    "title": "Speech",
     "description": "Webinar IoT at UNEJ",
     "image": "assets/img/gallery/009.jpg",
-    "gallery": "portfolio-gallery-webinar"
+    "gallery": "portfolio-gallery-speech"
   },
   {
     "id": "gallery-017",
@@ -241,11 +241,11 @@
   },
   {
     "id": "gallery-006",
-    "category": "school",
-    "title": "School",
+    "category": "workshop",
+    "title": "Workshop",
     "description": "Participation in Maker Fair Surabaya",
     "image": "assets/img/gallery/023.jpg",
-    "gallery": "portfolio-gallery-school"
+    "gallery": "portfolio-gallery-workshop"
   },
   {
     "id": "gallery-005",
