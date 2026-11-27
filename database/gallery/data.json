@@ -1,5 +1,13 @@
 [
   {
+    "id": "gallery-036",
+    "category": "speech",
+    "title": "Speech",
+    "description": "Invited speaker at Seminar Beyond Technology, discussing the application of Artificial Intelligence",
+    "image": "assets/img/gallery/036.jpg",
+    "gallery": "portfolio-gallery-speech"
+  },
+  {
     "id": "gallery-035",
     "category": "speech",
     "title": "Speech",
