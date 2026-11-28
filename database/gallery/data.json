@@ -1,6 +1,14 @@
 [
   {
     "id": "gallery-036",
+    "category": "campus",
+    "title": "Campus",
+    "description": "Closing ceremony of the Thematic Community Service Program (KKNT) in Ngerengket Village, Nganjuk",
+    "image": "assets/img/gallery/037.jpeg",
+    "gallery": "portfolio-gallery-campus"
+  },
+  {
+    "id": "gallery-036",
     "category": "speech",
     "title": "Speech",
     "description": "Invited speaker at Seminar Beyond Technology, discussing the application of Artificial Intelligence",
