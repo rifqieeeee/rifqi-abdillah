@@ -1,6 +1,13 @@
-[
+[{
+    "id": "gallery-040",
+    "category": "teaching",
+    "title": "Teaching",
+    "description": "IoT course project demonstration at Universitas Negeri Surabaya (UNESA)",
+    "image": "assets/img/gallery/040.jpg",
+    "gallery": "portfolio-gallery-teaching"
+  },
     {
-    "id": "gallery-038",
+    "id": "gallery-039",
     "category": "campus",
     "title": "Campus",
     "description": "Closing Ceremony and Committee Dissolution of the ICoGESF 2026 Conference",
@@ -8,7 +15,7 @@
     "gallery": "portfolio-gallery-campus"
   },
   {
-    "id": "gallery-037",
+    "id": "gallery-038",
     "category": "campus",
     "title": "Campus",
     "description": "Informatics Engineering Curriculum Review and Update",
@@ -16,7 +23,7 @@
     "gallery": "portfolio-gallery-campus"
   },
   {
-    "id": "gallery-036",
+    "id": "gallery-037",
     "category": "campus",
     "title": "Campus",
     "description": "Closing ceremony of the Thematic Community Service Program (KKNT) in Ngerengket Village, Nganjuk",
