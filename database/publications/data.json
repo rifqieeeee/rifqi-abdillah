@@ -1,6 +1,15 @@
 {
   "publications": [
-
+    {
+      "category": "national",
+      "type": "journal",
+      "year": 2026,
+      "authors": "Rifqi Abdillah, Martini Dwi Endah Susanti, Hafizhuddin Zul Fahmi, Mohamad Thoriq Dhiya Ul Haq, Ramzi Pandu Ma’arif, Gizelle Mathilda Mamentu",
+      "title": "Digitalizing Putro Agung Sports Field Management Through a Web-Based Information System",
+      "venue": "Darmabakti Cendekia: Journal of Community Service and Engagements",
+      "pages": "Vol.8 (2), 299-307",
+      "link": "https://doi.org/10.20473/dc.V8.I2.2026.299-307"
+    },
     {
       "category": "national",
       "type": "journal",
