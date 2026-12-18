@@ -119,6 +119,13 @@
                 border-radius: 14px;
                 overflow: hidden;
                 background: #061a33;
+
+                /* Kurung peta dalam stacking context sendiri. Tanpa ini,
+                   z-index Leaflet (kontrol 1000, popup 700) lebih tinggi
+                   dari sidebar (997) dan peta menimpa menu di HP. */
+                position: relative;
+                z-index: 0;
+                isolation: isolate;
               }
 
               /* Membuat tile terasa seperti blueprint */
