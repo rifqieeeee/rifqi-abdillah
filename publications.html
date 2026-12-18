@@ -48,6 +48,9 @@
   <!-- Main CSS File -->
   <link href="assets/css/main.css" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/custom.css">
+  <!-- Theme (dark / light) -->
+  <link href="assets/css/theme.css" rel="stylesheet">
+  <script src="assets/js/theme.js"></script>
 
   <!-- =======================================================
   * Template Name: iPortfolio
@@ -96,6 +99,30 @@
 
       <div class="container" data-aos="fade-up" data-aos-delay="100">
 
+      <!-- Toolbar: pencarian (logic: database/publications/load.js) -->
+      <div class="publication-toolbar" data-aos="fade-up">
+        <div class="publication-search">
+          <i class="bi bi-search" aria-hidden="true"></i>
+          <input
+            type="search"
+            id="publication-search"
+            class="publication-search-input"
+            placeholder="Search title, author, venue, or year"
+            aria-label="Search publications"
+            autocomplete="off"
+            spellcheck="false">
+          <button
+            type="button"
+            id="publication-search-clear"
+            class="publication-search-clear"
+            aria-label="Clear search"
+            hidden>
+            <i class="bi bi-x-lg" aria-hidden="true"></i>
+          </button>
+        </div>
+        <p id="publication-status" class="publication-status" role="status" aria-live="polite"></p>
+      </div>
+
       <!-- Filter Tipe -->
       <div class="publication-filters" data-aos="fade-up">
         <button class="filter-btn active" data-filter="all" data-filter-type="type">All Types</button>
@@ -103,8 +130,8 @@
         <button class="filter-btn" data-filter="conference" data-filter-type="type">Conference</button>
       </div>
 
-      <!-- Filter Tahun -->
-      <div class="publication-filters" data-aos="fade-up">
+      <!-- Filter Tahun (tombol tahun dibuat ulang dari data oleh load.js) -->
+      <div class="publication-filters" id="publication-year-filters" data-aos="fade-up">
         <button class="filter-btn active" data-filter="all" data-filter-type="year">All Years</button>
         <button class="filter-btn" data-filter="2026" data-filter-type="year">2026</button>
         <button class="filter-btn" data-filter="2025" data-filter-type="year">2025</button>
@@ -134,49 +161,13 @@
       </div>
     </div>
 
-    <script>
-      let currentTypeFilter = 'all';
-      let currentYearFilter = 'all';
-
-      const filterItems = () => {
-        const items = document.querySelectorAll('#publications .publication-item');
-
-        items.forEach(item => {
-          const typeMatch = currentTypeFilter === 'all' || item.classList.contains(currentTypeFilter);
-          const yearMatch = currentYearFilter === 'all' || item.classList.contains(currentYearFilter);
-
-          if (typeMatch && yearMatch) {
-            item.style.display = '';
-          } else {
-            item.style.display = 'none';
-          }
-        });
-      };
-
-      const buttons = document.querySelectorAll('.filter-btn');
-      buttons.forEach(btn => {
-        btn.addEventListener('click', () => {
-          const filterType = btn.dataset.filterType;
-          const filterValue = btn.dataset.filter;
-
-          if (filterType === 'type') {
-            currentTypeFilter = filterValue;
-            // Update active class
-            document.querySelectorAll('.filter-btn[data-filter-type="type"]').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-          } else if (filterType === 'year') {
-            currentYearFilter = filterValue;
-            // Update active class
-            document.querySelectorAll('.filter-btn[data-filter-type="year"]').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-          }
-
-          filterItems();
-        });
-      });
-
-      AOS.refresh();
-    </script>
+    <!-- Keadaan kosong (diatur oleh database/publications/load.js) -->
+    <div class="container">
+      <div id="publication-empty" class="publication-empty" hidden>
+        <p>No publications match your search or filters.</p>
+        <button type="button" id="publication-reset" class="publication-reset">Reset search and filters</button>
+      </div>
+    </div>
 
     
       <div class="container" data-aos="fade-up" data-aos-delay="100">

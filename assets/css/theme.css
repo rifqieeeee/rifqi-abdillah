@@ -1,0 +1,457 @@
+/* =========================================================
+   THEME  (dark / light)
+
+   - LIGHT = tampilan asli situs. Tidak ada yang diubah.
+   - DARK  = html[data-theme="dark"], dipasang oleh assets/js/theme.js
+   - File ini dimuat SETELAH main.css / custom.css / ai.css, supaya
+     override di sini menang. Edit warna dark di bagian TOKENS.
+   - Semua aturan dark dibungkus @media screen, jadi hasil cetak
+     (print / Generate CV) tetap terang dan terbaca.
+========================================================= */
+
+:root {
+  color-scheme: light;
+}
+
+
+/* =========================================================
+   TOMBOL TOGGLE DI SIDEBAR
+   (berlaku untuk kedua tema; item menu terakhir)
+========================================================= */
+
+/* Ikon & label default (tema terang): tawarkan "Dark mode". */
+#header .navmenu a .theme-icon-light,
+#header .navmenu a .theme-label-light {
+  display: none !important;
+}
+
+/* Tema gelap: tawarkan "Light mode". */
+html[data-theme="dark"] #header .navmenu a .theme-icon-dark,
+html[data-theme="dark"] #header .navmenu a .theme-label-dark {
+  display: none !important;
+}
+
+html[data-theme="dark"] #header .navmenu a .theme-icon-light {
+  display: inline-block !important;
+}
+
+html[data-theme="dark"] #header .navmenu a .theme-label-light {
+  display: inline-block !important;
+}
+
+/* Garis pemisah tipis di atas tombol. */
+#header .navmenu li.theme-toggle-item {
+  margin-top: 10px !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+#header .navmenu li.theme-toggle-item a {
+  cursor: pointer;
+}
+
+#header .navmenu li.theme-toggle-item a:focus-visible {
+  outline: 2px solid var(--accent-color, #149ddd);
+  outline-offset: -2px;
+}
+
+
+/* =========================================================
+   TOMBOL TEMA MOBILE (di samping tombol ☰)
+   Hanya tampil di bawah breakpoint desktop; di desktop tombolnya
+   ada di sidebar. Ukuran & posisi mengikuti .header-toggle.
+========================================================= */
+
+.theme-fab {
+  display: none;
+}
+
+@media (max-width: 1199.98px) {
+
+  #header .theme-fab {
+    position: fixed;
+    top: 15px;
+    right: 63px;                 /* 15 (tepi) + 40 (☰) + 8 (jarak) */
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    font-size: 19px;
+    color: var(--contrast-color, #fff);
+    background-color: var(--accent-color, #149ddd);
+    cursor: pointer;
+    transition: background-color 0.3s;
+  }
+
+  #header .theme-fab:hover {
+    color: var(--contrast-color, #fff);
+    background-color: color-mix(in srgb, var(--accent-color, #149ddd) 90%, white 15%);
+  }
+
+  #header .theme-fab:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+  }
+
+  #header .theme-fab i {
+    line-height: 1;
+  }
+
+  /* Saat drawer terbuka, tombol ☰ berubah jadi ✕ dan drawer punya tombol
+     tema sendiri; sembunyikan agar tidak menimpa drawer di layar sempit. */
+  #header.header-show .theme-fab {
+    display: none;
+  }
+
+  /* ikon: bulan di tema terang, matahari di tema gelap */
+  #header .theme-fab .theme-icon-light {
+    display: none;
+  }
+
+  html[data-theme="dark"] #header .theme-fab .theme-icon-dark {
+    display: none;
+  }
+
+  html[data-theme="dark"] #header .theme-fab .theme-icon-light {
+    display: inline-block;
+  }
+
+}
+
+
+/* =========================================================
+   DARK MODE
+========================================================= */
+
+@media screen {
+
+  /* -------------------------------------------------------
+     1. TOKENS
+     Hampir seluruh situs memakai variabel ini (main.css),
+     jadi mengubahnya sudah mewarnai ulang sebagian besar halaman.
+  ------------------------------------------------------- */
+
+  html[data-theme="dark"] {
+    color-scheme: dark;
+
+    --background-color: #0b1220;
+    --default-color: #cbd5e1;
+    --heading-color: #f1f5f9;
+    --surface-color: #131d2e;
+    --contrast-color: #ffffff;
+    /* --accent-color tetap #149ddd (warna brand) */
+
+    /* token tambahan untuk komponen yang tadinya hardcode */
+    --theme-border: rgba(148, 163, 184, 0.20);
+    --theme-shadow: 0 6px 20px rgba(0, 0, 0, 0.40);
+    --theme-text-strong: #f1f5f9;
+    --theme-text: #cbd5e1;
+    --theme-text-muted: #94a3b8;
+    --theme-navy-text: #8ec5ff;     /* pengganti navy #012970 */
+    --theme-soft-bg: #18253a;       /* pengganti abu-abu muda (#f4f6fb dst.) */
+    --theme-soft-bg-hover: #1f2f48;
+  }
+
+  /* Bagian ber-class .light-background (mis. footer) jadi gelap */
+  html[data-theme="dark"] .light-background {
+    --background-color: #0e1626;
+    --surface-color: #131d2e;
+  }
+
+  /* .dark-background (sidebar, hero) sudah gelap: biarkan. */
+
+
+  /* -------------------------------------------------------
+     2. KARTU "PUTIH"
+  ------------------------------------------------------- */
+
+  /* .research-box / .teaching-box / .community-box sengaja tidak di sini:
+     kartu itu sudah memakai variabel tema (lihat custom.css). */
+  html[data-theme="dark"] .skill-box,
+  html[data-theme="dark"] .workshop-box,
+  html[data-theme="dark"] .hki-card,
+  html[data-theme="dark"] .activity-card,
+  html[data-theme="dark"] .home-speaking-card {
+    background: var(--surface-color);
+    border-color: var(--theme-border);
+    box-shadow: var(--theme-shadow);
+  }
+
+  html[data-theme="dark"] .workshop-box:hover,
+  html[data-theme="dark"] .hki-card:hover,
+  html[data-theme="dark"] .activity-card:hover,
+  html[data-theme="dark"] .def-box:hover {
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+  }
+
+  html[data-theme="dark"] .hki-title,
+  html[data-theme="dark"] .activity-title,
+  html[data-theme="dark"] .home-speaking-content h3 {
+    color: var(--theme-text-strong);
+  }
+
+  html[data-theme="dark"] .hki-info .institution,
+  html[data-theme="dark"] .home-speaking-description,
+  html[data-theme="dark"] .summary-card p,
+  html[data-theme="dark"] .loading {
+    color: var(--theme-text);
+  }
+
+  html[data-theme="dark"] .hki-meta,
+  html[data-theme="dark"] .activity-meta,
+  html[data-theme="dark"] .home-speaking-meta,
+  html[data-theme="dark"] .duration {
+    color: var(--theme-text-muted);
+  }
+
+  html[data-theme="dark"] .activity-role,
+  html[data-theme="dark"] .home-speaking-badge {
+    color: #7cb8ff;
+  }
+
+  html[data-theme="dark"] .home-speaking-badge {
+    background: rgba(124, 184, 255, 0.12);
+  }
+
+  html[data-theme="dark"] .summary-card {
+    background: rgba(20, 157, 221, 0.10);
+    border-color: rgba(20, 157, 221, 0.22);
+  }
+
+  html[data-theme="dark"] .summary-card:hover {
+    background: rgba(20, 157, 221, 0.16);
+  }
+
+
+  /* -------------------------------------------------------
+     2b. KARTU & KOTAK di halaman khusus (blok <style> inline):
+         nomor-rekening, cv-landing, cv-generate, sharing/*
+  ------------------------------------------------------- */
+
+  html[data-theme="dark"] .rekening-card,
+  html[data-theme="dark"] .cv-card,
+  html[data-theme="dark"] .cv-option-card,
+  html[data-theme="dark"] .document-card {
+    background: var(--surface-color);
+    border-color: var(--theme-border);
+  }
+
+  /* Selector dark lebih spesifik dari :hover aslinya, jadi hover
+     ditulis ulang agar border aksen tetap muncul. */
+  html[data-theme="dark"] .rekening-card:hover,
+  html[data-theme="dark"] .cv-card:hover,
+  html[data-theme="dark"] .cv-option-card:hover,
+  html[data-theme="dark"] .document-card:hover {
+    border-color: var(--accent-color);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+  }
+
+  html[data-theme="dark"] .rekening-owner-box,
+  html[data-theme="dark"] .cv-action-box,
+  html[data-theme="dark"] .document-owner-box {
+    background: #101a2b;
+    border-color: rgba(20, 157, 221, 0.28);
+  }
+
+  html[data-theme="dark"] .rekening-bank,
+  html[data-theme="dark"] .document-name,
+  html[data-theme="dark"] .cv-card h3,
+  html[data-theme="dark"] .cv-option-card label {
+    color: var(--theme-text-strong);
+  }
+
+  html[data-theme="dark"] .cv-card p {
+    color: var(--theme-text-muted);
+  }
+
+  html[data-theme="dark"] .cv-icon {
+    background: rgba(20, 157, 221, 0.14);
+  }
+
+
+  /* -------------------------------------------------------
+     3. TOMBOL FILTER
+  ------------------------------------------------------- */
+
+  html[data-theme="dark"] .filter-btn,
+  html[data-theme="dark"] .academic-filters li {
+    background: var(--surface-color);
+    color: var(--theme-text);
+    border-color: var(--theme-border);
+    box-shadow: none;
+  }
+
+  html[data-theme="dark"] .filter-btn:hover,
+  html[data-theme="dark"] .academic-filters li:hover {
+    background: var(--theme-soft-bg-hover);
+    color: var(--theme-navy-text);
+    border-color: var(--theme-navy-text);
+  }
+
+  html[data-theme="dark"] .filter-btn.active,
+  html[data-theme="dark"] .academic-filters li.filter-active {
+    background: #1d4f9c;
+    color: #ffffff;
+    border-color: #1d4f9c;
+    box-shadow: 0 6px 18px rgba(29, 79, 156, 0.45);
+  }
+
+
+  /* -------------------------------------------------------
+     3b. BOOTSTRAP
+     data-bs-theme="dark" (diatur theme.js) sudah menangani hampir
+     semua komponen. Varian *-dark pada tombol warnanya statis,
+     jadi dibalik di sini.
+  ------------------------------------------------------- */
+
+  html[data-theme="dark"] .btn-outline-dark {
+    --bs-btn-color: #e2e8f0;
+    --bs-btn-border-color: #64748b;
+    --bs-btn-hover-color: #0b1220;
+    --bs-btn-hover-bg: #e2e8f0;
+    --bs-btn-hover-border-color: #e2e8f0;
+    --bs-btn-active-color: #0b1220;
+    --bs-btn-active-bg: #e2e8f0;
+    --bs-btn-active-border-color: #e2e8f0;
+  }
+
+
+  /* -------------------------------------------------------
+     4. <details> / accordion
+  ------------------------------------------------------- */
+
+  html[data-theme="dark"] details summary {
+    background-color: var(--theme-soft-bg);
+    color: var(--theme-text);
+    border-color: var(--theme-border);
+  }
+
+  html[data-theme="dark"] details summary:hover {
+    background-color: var(--theme-soft-bg-hover);
+    color: #7cb8ff;
+  }
+
+
+  /* -------------------------------------------------------
+     5. KARTU BERANDA yang sudah memakai variabel tapi
+        warna teks tag-nya "gelap" (dihitung dari #000)
+  ------------------------------------------------------- */
+
+  html[data-theme="dark"] .home-card-tags span {
+    color: color-mix(in srgb, var(--accent-color), #ffffff 30%);
+  }
+
+  html[data-theme="dark"] .home-impact-grid,
+  html[data-theme="dark"] .home-focus-card,
+  html[data-theme="dark"] .home-work-card {
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+  }
+
+
+  /* -------------------------------------------------------
+     6. FOOTER
+  ------------------------------------------------------- */
+
+  html[data-theme="dark"] .footer {
+    background: #0a111d;
+    border-top-color: var(--theme-border);
+  }
+
+  html[data-theme="dark"] .footer-content h4 {
+    color: var(--theme-text-strong);
+  }
+
+  html[data-theme="dark"] .footer-tagline,
+  html[data-theme="dark"] .footer .copyright p {
+    color: var(--theme-text-muted);
+  }
+
+  html[data-theme="dark"] .footer-links a {
+    color: var(--theme-text);
+  }
+
+  html[data-theme="dark"] .footer-social a {
+    background: #18253a;
+    color: var(--theme-text);
+  }
+
+  html[data-theme="dark"] .footer-social a:hover {
+    background: var(--accent-color);
+    color: #ffffff;
+  }
+
+  html[data-theme="dark"] .footer .copyright {
+    border-top-color: var(--theme-border);
+  }
+
+
+  /* -------------------------------------------------------
+     7. WIDGET "ASK ME" (ai.css)
+  ------------------------------------------------------- */
+
+  html[data-theme="dark"] .ai-chatbox {
+    background: #0f1828;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+  }
+
+  html[data-theme="dark"] .ai-messages {
+    background: #0b1220;
+  }
+
+  html[data-theme="dark"] .ai-message.bot {
+    background: #18253a;
+    color: var(--theme-text);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.35);
+  }
+
+  html[data-theme="dark"] .ai-input-area {
+    background: #0f1828;
+    border-top-color: var(--theme-border);
+  }
+
+  html[data-theme="dark"] .ai-input-area input,
+  html[data-theme="dark"] .ai-input-area textarea {
+    background: #18253a;
+    color: var(--theme-text-strong);
+    border-color: var(--theme-border);
+  }
+
+  html[data-theme="dark"] .suggest-btn {
+    background: #18253a;
+    color: var(--theme-text);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+  }
+
+  html[data-theme="dark"] .suggest-btn:hover {
+    background: var(--accent-color);
+    color: #ffffff;
+  }
+
+  html[data-theme="dark"] .ai-callout,
+  html[data-theme="dark"] .ai-callout::after {
+    background: #18253a;
+  }
+
+  html[data-theme="dark"] .ai-callout {
+    color: #7cc8f2;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  }
+
+
+  /* Tombol copy sitasi: hijau/merah dibuat lebih terang agar terbaca di latar gelap */
+  html[data-theme="dark"] .cite-btn.is-copied {
+    color: #4ade80;
+    border-color: rgba(74, 222, 128, 0.5);
+  }
+
+  html[data-theme="dark"] .cite-btn.is-failed {
+    color: #f87171;
+    border-color: rgba(248, 113, 113, 0.5);
+  }
+
+  /* Catatan: peta di halaman Contact sudah bergaya "blueprint" gelap
+     lewat CSS inline di contact.html, jadi sengaja tidak disentuh. */
+
+}

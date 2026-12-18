@@ -7,6 +7,18 @@
     aria-label="Open navigation menu">
   </i>
 
+  <!-- Theme toggle for mobile: sits next to the menu button (desktop uses the sidebar item) -->
+  <a
+    href="#"
+    class="theme-fab d-xl-none"
+    role="button"
+    data-theme-toggle
+    aria-label="Switch to dark mode"
+    title="Switch to dark mode">
+    <i class="bi bi-moon-stars theme-icon-dark"></i>
+    <i class="bi bi-sun theme-icon-light"></i>
+  </a>
+
   <!-- Profile -->
   <div class="profile-img">
     <img
@@ -140,6 +152,21 @@
         <a href="/contact.html">
           <i class="bi bi-envelope navicon"></i>
           Contact
+        </a>
+      </li>
+
+      <!-- Theme toggle: dark / light (logic: assets/js/theme.js) -->
+      <li class="theme-toggle-item">
+        <a
+          href="#"
+          role="button"
+          data-theme-toggle
+          aria-label="Switch to dark mode"
+          title="Switch to dark mode">
+          <i class="bi bi-moon-stars navicon theme-icon-dark"></i>
+          <i class="bi bi-sun navicon theme-icon-light"></i>
+          <span class="theme-label-dark">Dark mode</span>
+          <span class="theme-label-light">Light mode</span>
         </a>
       </li>
 

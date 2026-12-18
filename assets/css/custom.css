@@ -808,6 +808,7 @@ details[open] summary::after {
     will-change: width;
   }
 
+  #header:has(:focus-visible),
   #header:hover {
     width: var(--sidebar-expanded) !important;
     box-shadow: 10px 0 34px rgba(0, 0, 0, 0.18);
@@ -879,6 +880,7 @@ details[open] summary::after {
       transform 0.30s var(--sidebar-ease);
   }
 
+  #header:has(:focus-visible) .profile-img,
   #header:hover .profile-img {
     max-height: 155px;
     margin: 15px auto 6px !important;
@@ -895,6 +897,7 @@ details[open] summary::after {
       transform 0.34s var(--sidebar-ease) 0.05s;
   }
 
+  #header:has(:focus-visible) .logo,
   #header:hover .logo {
     max-height: 54px;
     margin: 0 0 8px !important;
@@ -911,6 +914,7 @@ details[open] summary::after {
       transform 0.32s var(--sidebar-ease) 0.08s;
   }
 
+  #header:has(:focus-visible) .social-links,
   #header:hover .social-links {
     max-height: 52px;
     margin: 0 0 12px !important;
@@ -1058,7 +1062,9 @@ details[open] summary::after {
       visibility 0s linear 0.15s;
   }
 
+  #header:has(:focus-visible) .navmenu a span,
   #header:hover .navmenu a span,
+  #header:has(:focus-visible) .navmenu a:focus span,
   #header:hover .navmenu a:focus span {
     opacity: 1;
     visibility: visible;
@@ -1107,6 +1113,7 @@ details[open] summary::after {
       transform 0.28s var(--sidebar-ease);
   }
 
+  #header:has(:focus-visible) .navmenu a.active::before,
   #header:hover .navmenu a.active::before {
     height: 32px;
     transform: translateY(-50%) scaleY(1);
@@ -1788,6 +1795,7 @@ a.home-impact-card:hover {
   }
 
   /* Navbar dibuka */
+  #header:has(:focus-visible) ~ .main .home-hero-content,
   #header:hover ~ .main .home-hero-content {
     left: calc(
       50px + var(--sidebar-expanded) - var(--sidebar-collapsed)
@@ -2404,7 +2412,9 @@ body {
 
   /* Saat membuka, tunggu sidebar sedikit melebar baru tampilkan teks.
      Ini mencegah tulisan "Ho", "Ab", "Res" terlihat terpotong. */
+  #header:has(:focus-visible) .navmenu a,
   #header:hover .navmenu a,
+  #header:has(:focus-visible) .navmenu a:focus,
   #header:hover .navmenu a:focus {
     font-size: 15px !important;
 
@@ -2414,7 +2424,9 @@ body {
       font-size 0s linear 0.13s !important;
   }
 
+  #header:has(:focus-visible) .navmenu a span,
   #header:hover .navmenu a span,
+  #header:has(:focus-visible) .navmenu a:focus span,
   #header:hover .navmenu a:focus span {
     opacity: 1 !important;
     visibility: visible !important;
@@ -2673,6 +2685,382 @@ body {
 
   .home-speaking-content {
     padding: 28px 24px;
+  }
+
+}
+
+
+/* =========================================================
+   INNER-PAGE CARDS  (Research, Teaching, Community)
+
+   Disamakan dengan bahasa desain kartu beranda (.home-work-card):
+   border halus, radius besar, teks rata kiri, daftar info dipisah
+   garis. Seluruhnya memakai variabel tema, jadi otomatis benar di
+   mode terang maupun gelap.
+========================================================= */
+
+.research-box,
+.teaching-box,
+.community-box {
+  padding: 26px 28px;
+  background: var(--surface-color, #fff);
+  border: 1px solid color-mix(in srgb, var(--default-color, #272829), transparent 90%);
+  border-radius: 16px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px rgba(15, 23, 42, 0.05);
+  text-align: left;               /* sebelumnya justify: celah antar kata lebar */
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.research-box:hover,
+.teaching-box:hover,
+.community-box:hover {
+  border-color: color-mix(in srgb, var(--accent-color, #149ddd), transparent 55%);
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.10);
+}
+
+.research-box h3,
+.teaching-box h3,
+.community-box h3 {
+  margin-bottom: 12px;
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--heading-color, #050d18);
+}
+
+.research-meta,
+.teaching-meta,
+.community-meta {
+  align-items: center;
+  gap: 8px 16px;
+  margin-bottom: 14px;
+  font-size: 0.85rem;
+  color: color-mix(in srgb, var(--default-color, #272829), transparent 28%);
+}
+
+.research-meta i,
+.teaching-meta i,
+.community-meta i {
+  margin-right: 2px;
+  color: var(--accent-color, #149ddd);
+}
+
+.research-box > p,
+.teaching-box > p,
+.community-box > p {
+  line-height: 1.7;
+}
+
+.research-box > p:not([class]),
+.teaching-box > p:not([class]),
+.community-box > p:not([class]) {
+  margin-bottom: 18px;
+}
+
+/* Daftar info: tanpa bullet, dipisah garis tipis dari deskripsi. */
+.research-info,
+.teaching-info,
+.community-info {
+  margin: 4px 0 0;
+  padding: 14px 0 0;
+  list-style: none;
+  border-top: 1px solid color-mix(in srgb, var(--default-color, #272829), transparent 91%);
+  font-size: 0.93rem;
+}
+
+.research-info li,
+.teaching-info li,
+.community-info li {
+  margin-bottom: 5px;
+}
+
+.research-info li:last-child,
+.teaching-info li:last-child,
+.community-info li:last-child {
+  margin-bottom: 0;
+}
+
+.research-info strong,
+.teaching-info strong,
+.community-info strong {
+  font-weight: 600;
+  color: var(--heading-color, #050d18);
+}
+
+@media (max-width: 575.98px) {
+
+  .research-box,
+  .teaching-box,
+  .community-box {
+    padding: 22px 20px;
+  }
+
+}
+
+
+/* =========================================================
+   HOME — "Let's collaborate" card: kontras teks
+
+   Teks putih di atas #149ddd hanya ~3.1:1 (standar keterbacaan
+   WCAG AA: 4.5:1). Latar kartu digelapkan sedikit dari warna aksen
+   yang sama, sehingga teks paragraf mencapai >= 4.5:1.
+========================================================= */
+
+.home-collaboration-card {
+  background: color-mix(in srgb, var(--accent-color, #149ddd), #000 28%);
+}
+
+.home-collaboration-card p {
+  color: rgba(255, 255, 255, 0.94);
+}
+
+
+/* =========================================================
+   TEKS RATA KIRI DI LAYAR KECIL
+   About & Resume memakai text-align: justify inline. Di lebar
+   sempit itu membuat celah antar kata sangat lebar. Desktop tidak
+   diubah; hanya mobile yang dibuat rata kiri.
+========================================================= */
+
+@media (max-width: 767.98px) {
+
+  [style*="text-align: justify"],
+  [style*="text-align:justify"] {
+    text-align: left !important;
+  }
+
+}
+
+
+/* =========================================================
+   PUBLICATIONS: pencarian, judul tahun, tombol copy sitasi
+   (logic: database/publications/load.js). Memakai variabel tema,
+   jadi otomatis benar di mode terang dan gelap.
+========================================================= */
+
+.publication-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+  margin-bottom: 22px;
+}
+
+.publication-search {
+  position: relative;
+  flex: 1 1 320px;
+  max-width: 520px;
+}
+
+.publication-search > .bi-search {
+  position: absolute;
+  top: 50%;
+  left: 15px;
+  transform: translateY(-50%);
+  color: color-mix(in srgb, var(--default-color, #272829), transparent 45%);
+  pointer-events: none;
+}
+
+.publication-search-input {
+  width: 100%;
+  height: 44px;
+  padding: 0 44px 0 42px;
+  border: 1px solid color-mix(in srgb, var(--default-color, #272829), transparent 80%);
+  border-radius: 999px;
+  background: var(--surface-color, #fff);
+  color: var(--default-color, #272829);
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.publication-search-input::placeholder {
+  color: color-mix(in srgb, var(--default-color, #272829), transparent 45%);
+}
+
+.publication-search-input:focus {
+  border-color: var(--accent-color, #149ddd);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-color, #149ddd), transparent 80%);
+}
+
+/* Tombol ✕ bawaan browser diganti tombol sendiri (konsisten di semua browser) */
+.publication-search-input::-webkit-search-cancel-button,
+.publication-search-input::-webkit-search-decoration {
+  display: none;
+  -webkit-appearance: none;
+}
+
+.publication-search-clear {
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  transform: translateY(-50%);
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: color-mix(in srgb, var(--default-color, #272829), transparent 35%);
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.publication-search-clear:hover {
+  background: color-mix(in srgb, var(--default-color, #272829), transparent 92%);
+  color: var(--default-color, #272829);
+}
+
+.publication-search-clear[hidden] {
+  display: none;
+}
+
+.publication-status {
+  margin: 0;
+  font-size: 0.88rem;
+  color: color-mix(in srgb, var(--default-color, #272829), transparent 30%);
+}
+
+/* Judul tahun di dalam daftar */
+.publication-year {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 24px 0 12px;
+  list-style: none;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-color, #149ddd);
+}
+
+.publication-list > .publication-year:first-child {
+  margin-top: 6px;
+}
+
+.publication-year::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: color-mix(in srgb, var(--default-color, #272829), transparent 88%);
+  order: 1;
+}
+
+.publication-year-count {
+  order: 2;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: color-mix(in srgb, var(--default-color, #272829), transparent 40%);
+}
+
+.publication-year[hidden] {
+  display: none;
+}
+
+/* Tombol copy sitasi */
+/* DOI + tombol cite selalu satu kesatuan (tidak terpisah antar baris) */
+.publication-links {
+  white-space: nowrap;
+}
+
+.publication-none {
+  list-style: none;
+  padding: 6px 0;
+  font-size: 0.9rem;
+  font-style: italic;
+  color: color-mix(in srgb, var(--default-color, #272829), transparent 40%);
+}
+
+.publication-none[hidden] {
+  display: none;
+}
+
+.cite-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-left: 8px;
+  padding: 1px 10px;
+  border: 1px solid color-mix(in srgb, var(--accent-color, #149ddd), transparent 62%);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--accent-color, #149ddd);
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.7;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.cite-btn:hover,
+.cite-btn:focus-visible {
+  background: color-mix(in srgb, var(--accent-color, #149ddd), transparent 90%);
+  border-color: var(--accent-color, #149ddd);
+}
+
+.cite-btn:focus-visible {
+  outline: 2px solid var(--accent-color, #149ddd);
+  outline-offset: 2px;
+}
+
+.cite-btn.is-copied {
+  color: #198754;
+  border-color: color-mix(in srgb, #198754, transparent 50%);
+}
+
+.cite-btn.is-failed {
+  color: #dc3545;
+  border-color: color-mix(in srgb, #dc3545, transparent 50%);
+}
+
+/* Keadaan kosong */
+.publication-empty {
+  margin: 8px 0 24px;
+  padding: 32px 20px;
+  border: 1px dashed color-mix(in srgb, var(--default-color, #272829), transparent 78%);
+  border-radius: 14px;
+  text-align: center;
+  color: color-mix(in srgb, var(--default-color, #272829), transparent 25%);
+}
+
+.publication-empty[hidden] {
+  display: none;
+}
+
+.publication-empty p {
+  margin-bottom: 10px;
+}
+
+.publication-reset {
+  padding: 8px 16px;
+  border: 1px solid var(--accent-color, #149ddd);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--accent-color, #149ddd);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.publication-reset:hover {
+  background: var(--accent-color, #149ddd);
+  color: #fff;
+}
+
+@media print {
+
+  .publication-toolbar,
+  .publication-filters,
+  .cite-btn,
+  .publication-empty {
+    display: none !important;
   }
 
 }

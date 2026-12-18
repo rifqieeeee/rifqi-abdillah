@@ -144,6 +144,13 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     }
 
+    /* Header baru saja disisipkan: samakan label tombol tema. */
+    if (typeof window.syncThemeToggle === "function") {
+
+      window.syncThemeToggle();
+
+    }
+
 
     /* =====================================================
        INSERT FOOTER
@@ -206,7 +213,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
 
     document
-      .querySelectorAll("#navmenu a")
+      .querySelectorAll("#navmenu a:not([data-theme-toggle])")
       .forEach(link => {
 
         /* Reset */
