@@ -21,21 +21,27 @@
 
 /* Ikon & label default (tema terang): tawarkan "Dark mode". */
 #header .navmenu a .theme-icon-light,
-#header .navmenu a .theme-label-light {
+#header .navmenu a .theme-label-light,
+#header .navmenu a:focus .theme-icon-light,
+#header .navmenu a:focus .theme-label-light {
   display: none !important;
 }
 
 /* Tema gelap: tawarkan "Light mode". */
 html[data-theme="dark"] #header .navmenu a .theme-icon-dark,
-html[data-theme="dark"] #header .navmenu a .theme-label-dark {
+html[data-theme="dark"] #header .navmenu a .theme-label-dark,
+html[data-theme="dark"] #header .navmenu a:focus .theme-icon-dark,
+html[data-theme="dark"] #header .navmenu a:focus .theme-label-dark {
   display: none !important;
 }
 
-html[data-theme="dark"] #header .navmenu a .theme-icon-light {
+html[data-theme="dark"] #header .navmenu a .theme-icon-light,
+html[data-theme="dark"] #header .navmenu a:focus .theme-icon-light {
   display: inline-block !important;
 }
 
-html[data-theme="dark"] #header .navmenu a .theme-label-light {
+html[data-theme="dark"] #header .navmenu a .theme-label-light,
+html[data-theme="dark"] #header .navmenu a:focus .theme-label-light {
   display: inline-block !important;
 }
 
