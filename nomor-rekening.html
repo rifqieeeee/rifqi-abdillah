@@ -45,46 +45,177 @@
   <script src="assets/js/theme.js"></script>
 
   <style>
-    .rekening-card {
-      background: #fff;
-      border: 1px solid #e6e9ef;
-      border-radius: 14px;
-      padding: 18px;
-      height: 100%;
-      transition: 0.25s ease;
+    /* Warna dasar dan motif per kartu. Di dalam motif, kode warna ditulis %23 sebagai ganti # */
+
+    /* garis diagonal */
+    .rek-bri {
+      --card-bg: #1f4f8f;
+      --art: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300'><path fill='%23000' fill-opacity='.13' d='M230 0H300V300H70Z'/><path fill='%23fff' d='M186 300L236 240H254L204 300Z'/><path fill='%23f58642' d='M216 300L266 240H300V300Z'/></svg>");
     }
 
-    .rekening-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.08);
-      border-color: #149ddd;
+    /* gelembung */
+    .rek-line-bank {
+      --card-bg: #1d7a4a;
+      --art: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300'><g fill='%23000' fill-opacity='.13'><circle cx='262' cy='130' r='78'/><circle cx='150' cy='214' r='34'/></g><circle cx='262' cy='288' r='42' fill='%233c69e7'/><circle cx='202' cy='280' r='12' fill='%23fff'/><circle cx='178' cy='262' r='5' fill='%23fff'/></svg>");
     }
 
-    .rekening-bank {
-      font-weight: 700;
-      color: #272829;
-      margin-bottom: 6px;
+    /* ombak */
+    .rek-seabank {
+      --card-bg: #b0541c;
+      --art: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300'><path fill='%23000' fill-opacity='.13' d='M0 300C90 300 110 180 185 190S260 225 300 150V300Z'/><path fill='%23fff' d='M120 300C160 300 170 260 208 264S258 284 300 246V300Z'/><path fill='%234788e2' d='M140 300C180 300 188 272 222 276S270 294 300 262V300Z'/></svg>");
     }
 
-    .rekening-number {
-      font-size: 18px;
-      font-weight: 600;
-      color: #149ddd;
-      letter-spacing: 0.5px;
+    /* atap rumah */
+    .rek-btn {
+      --card-bg: #3559b8;
+      --art: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300'><path fill='%23000' fill-opacity='.13' d='M50 300L190 130L300 264V300Z'/><path fill='%23e73e45' d='M212 300L262 242L300 286V300Z'/><path fill='none' stroke='%23fff' stroke-width='7' d='M168 304L212 256L256 304'/></svg>");
+    }
+
+    /* cincin */
+    .rek-gopay {
+      --card-bg: #157a94;
+      --art: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300'><circle fill='%23000' fill-opacity='.13' cx='300' cy='300' r='150'/><g fill='none' stroke='%23fff' stroke-width='6'><circle cx='300' cy='300' r='34'/><circle cx='300' cy='300' r='54'/></g></svg>");
+    }
+
+    /* titik-titik */
+    .rek-shopeepay {
+      --card-bg: #b8452f;
+      --art: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300'><rect fill='%23000' fill-opacity='.13' x='170' y='60' width='170' height='170' rx='28' transform='rotate(20 255 145)'/><g fill='%23fff'><circle cx='286' cy='286' r='3.5'/><circle cx='268' cy='286' r='3.5'/><circle cx='250' cy='286' r='3.5'/><circle cx='232' cy='286' r='3.5'/><circle cx='214' cy='286' r='3.5'/><circle cx='196' cy='286' r='3.5'/><circle cx='178' cy='286' r='3.5'/><circle cx='286' cy='268' r='3.5'/><circle cx='268' cy='268' r='3.5'/><circle cx='250' cy='268' r='3.5'/><circle cx='232' cy='268' r='3.5'/><circle cx='214' cy='268' r='3.5'/><circle cx='286' cy='250' r='3.5'/><circle cx='268' cy='250' r='3.5'/><circle cx='250' cy='250' r='3.5'/></g></svg>");
+    }
+
+    /* garis bertingkat */
+    .rek-dana {
+      --card-bg: #2474ae;
+      --art: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300'><g fill='%23000' fill-opacity='.13'><rect x='190' y='70' width='140' height='44' rx='22'/><rect x='130' y='126' width='200' height='44' rx='22'/><rect x='70' y='182' width='260' height='44' rx='22'/></g><g stroke='%23fff' stroke-width='7' stroke-linecap='round'><path d='M244 250H310M212 267H310M180 284H310'/></g></svg>");
+    }
+
+    /* belah ketupat */
+    .rek-ovo {
+      --card-bg: #5a429f;
+      --art: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300'><path fill='%23000' fill-opacity='.13' d='M250 20L380 150L250 280L120 150Z'/><path fill='none' stroke='%23fff' stroke-width='4' d='M206 248L228 270L206 292L184 270ZM236 248L258 270L236 292L214 270ZM266 248L288 270L266 292L244 270Z'/></svg>");
+    }
+
+    .rek-list {
+      --gap: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--gap);
+    }
+
+    .rek-card {
+      flex: none;
+      width: 100%;
+      max-width: 450px;
+      padding: 24px;
+      border-radius: 12px;
+      background: var(--art) right bottom / 300px 300px no-repeat var(--card-bg);
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+    }
+
+    .rek-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 40px;
       margin-bottom: 14px;
     }
 
-    .rekening-owner-box {
-      background: #f8fbff;
-      border: 1px solid #dcecff;
-      border-radius: 16px;
-      padding: 20px;
-      margin-bottom: 30px;
+    .rek-title {
+      white-space: nowrap;
     }
 
-    .copy-alert {
-      display: none;
-      margin-top: 20px;
+    .rek-logo {
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.3;
+      text-align: right;
+    }
+
+    .rek-logo img {
+      display: block;
+      height: 40px;
+      max-width: 120px;
+      padding: 6px 10px;
+      border-radius: 6px;
+      background: #fff;
+      object-fit: contain;
+    }
+
+    .rek-chip {
+      display: block;
+      font-size: 26px;
+      line-height: 1;
+      margin-bottom: 14px;
+    }
+
+    .rek-label {
+      font-size: 12px;
+      letter-spacing: 1px;
+    }
+
+    .rek-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 2px 0 6px;
+    }
+
+    .rek-number {
+      font-size: 18px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .rek-copy {
+      flex: none;
+      min-width: 92px;
+      min-height: 40px;
+      padding: 6px 10px;
+      border: 0;
+      border-radius: 6px;
+      background: #fff;
+      color: #10181c;
+      font-size: 14px;
+      font-weight: 500;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18);
+      transition: background 0.2s ease;
+    }
+
+    .rek-copy:hover {
+      background: #e8edf1;
+    }
+
+    .rek-copy:focus-visible {
+      outline: 3px solid #fff;
+      outline-offset: 2px;
+    }
+
+    .rek-copy.is-copied {
+      color: #0f6b3f;
+    }
+
+    @media (min-width: 768px) {
+      .rek-card {
+        width: calc((100% - var(--gap)) / 2);
+      }
+    }
+
+    @media (min-width: 992px) {
+      .rek-card {
+        width: calc((100% - 2 * var(--gap)) / 3);
+      }
+    }
+
+    /* Laptop kecil: rapatkan supaya nomor 15 digit tetap satu baris */
+    @media (min-width: 992px) and (max-width: 1199.98px) {
+      .rek-list { --gap: 18px; }
+      .rek-card { padding: 20px 18px; }
+      .rek-number { font-size: 16px; }
+      .rek-copy { min-width: 84px; padding: 6px 8px; }
     }
   </style>
 </head>
@@ -101,68 +232,131 @@
 
       <div class="container" data-aos="fade-up" data-aos-delay="100">
 
-        <div class="rekening-owner-box">
-          <h5 class="mb-1">a/n RIFQI ABDILLAH</h5>
-          <p class="mb-0">Silakan gunakan tombol copy untuk menyalin nomor rekening.</p>
+        <div class="rek-list">
+
+          <div class="rek-card rek-bri">
+            <div class="rek-top">
+              <div class="rek-title">Rekening Bank</div>
+              <div class="rek-logo"><img src="assets/img/bank/bri.png" alt="BRI" onerror="this.replaceWith(this.alt)"></div>
+            </div>
+            <i class="bi bi-sim-fill rek-chip" aria-hidden="true"></i>
+            <div class="rek-label">Nomor Rekening</div>
+            <div class="rek-row">
+              <div class="rek-number">058701029704508</div>
+              <button type="button" class="rek-copy" aria-label="Salin nomor BRI" onclick="copyRekening('058701029704508', this)"><i class="bi bi-copy"></i> Copy</button>
+            </div>
+            <div class="rek-label">Nama Pemilik</div>
+            <div class="rek-owner">Rifqi Abdillah</div>
+          </div>
+
+          <div class="rek-card rek-line-bank">
+            <div class="rek-top">
+              <div class="rek-title">Rekening Bank</div>
+              <div class="rek-logo"><img src="assets/img/bank/line-bank.png" alt="LINE Bank" onerror="this.replaceWith(this.alt)"></div>
+            </div>
+            <i class="bi bi-sim-fill rek-chip" aria-hidden="true"></i>
+            <div class="rek-label">Nomor Rekening</div>
+            <div class="rek-row">
+              <div class="rek-number">13506230260</div>
+              <button type="button" class="rek-copy" aria-label="Salin nomor LINE Bank" onclick="copyRekening('13506230260', this)"><i class="bi bi-copy"></i> Copy</button>
+            </div>
+            <div class="rek-label">Nama Pemilik</div>
+            <div class="rek-owner">Rifqi Abdillah</div>
+          </div>
+
+          <div class="rek-card rek-seabank">
+            <div class="rek-top">
+              <div class="rek-title">Rekening Bank</div>
+              <div class="rek-logo"><img src="assets/img/bank/seabank.png" alt="SeaBank" onerror="this.replaceWith(this.alt)"></div>
+            </div>
+            <i class="bi bi-sim-fill rek-chip" aria-hidden="true"></i>
+            <div class="rek-label">Nomor Rekening</div>
+            <div class="rek-row">
+              <div class="rek-number">901859686619</div>
+              <button type="button" class="rek-copy" aria-label="Salin nomor SeaBank" onclick="copyRekening('901859686619', this)"><i class="bi bi-copy"></i> Copy</button>
+            </div>
+            <div class="rek-label">Nama Pemilik</div>
+            <div class="rek-owner">Rifqi Abdillah</div>
+          </div>
+
+          <div class="rek-card rek-btn">
+            <div class="rek-top">
+              <div class="rek-title">Rekening Bank</div>
+              <div class="rek-logo"><img src="assets/img/bank/btn.png" alt="BTN" onerror="this.replaceWith(this.alt)"></div>
+            </div>
+            <i class="bi bi-sim-fill rek-chip" aria-hidden="true"></i>
+            <div class="rek-label">Nomor Rekening</div>
+            <div class="rek-row">
+              <div class="rek-number">115501580007196</div>
+              <button type="button" class="rek-copy" aria-label="Salin nomor BTN" onclick="copyRekening('115501580007196', this)"><i class="bi bi-copy"></i> Copy</button>
+            </div>
+            <div class="rek-label">Nama Pemilik</div>
+            <div class="rek-owner">Rifqi Abdillah</div>
+          </div>
+
+          <div class="rek-card rek-gopay">
+            <div class="rek-top">
+              <div class="rek-title">E-Wallet</div>
+              <div class="rek-logo"><img src="assets/img/bank/gopay.png" alt="GoPay" onerror="this.replaceWith(this.alt)"></div>
+            </div>
+            <i class="bi bi-sim-fill rek-chip" aria-hidden="true"></i>
+            <div class="rek-label">Nomor E-Wallet</div>
+            <div class="rek-row">
+              <div class="rek-number">085331624441</div>
+              <button type="button" class="rek-copy" aria-label="Salin nomor GoPay" onclick="copyRekening('085331624441', this)"><i class="bi bi-copy"></i> Copy</button>
+            </div>
+            <div class="rek-label">Nama Pemilik</div>
+            <div class="rek-owner">Rifqi Abdillah</div>
+          </div>
+
+          <div class="rek-card rek-shopeepay">
+            <div class="rek-top">
+              <div class="rek-title">E-Wallet</div>
+              <div class="rek-logo"><img src="assets/img/bank/shopeepay.png" alt="ShopeePay" onerror="this.replaceWith(this.alt)"></div>
+            </div>
+            <i class="bi bi-sim-fill rek-chip" aria-hidden="true"></i>
+            <div class="rek-label">Nomor E-Wallet</div>
+            <div class="rek-row">
+              <div class="rek-number">085331624441</div>
+              <button type="button" class="rek-copy" aria-label="Salin nomor ShopeePay" onclick="copyRekening('085331624441', this)"><i class="bi bi-copy"></i> Copy</button>
+            </div>
+            <div class="rek-label">Nama Pemilik</div>
+            <div class="rek-owner">Rifqi Abdillah</div>
+          </div>
+
+          <div class="rek-card rek-dana">
+            <div class="rek-top">
+              <div class="rek-title">E-Wallet</div>
+              <div class="rek-logo"><img src="assets/img/bank/dana.png" alt="DANA" onerror="this.replaceWith(this.alt)"></div>
+            </div>
+            <i class="bi bi-sim-fill rek-chip" aria-hidden="true"></i>
+            <div class="rek-label">Nomor E-Wallet</div>
+            <div class="rek-row">
+              <div class="rek-number">085331624441</div>
+              <button type="button" class="rek-copy" aria-label="Salin nomor DANA" onclick="copyRekening('085331624441', this)"><i class="bi bi-copy"></i> Copy</button>
+            </div>
+            <div class="rek-label">Nama Pemilik</div>
+            <div class="rek-owner">Rifqi Abdillah</div>
+          </div>
+
+          <div class="rek-card rek-ovo">
+            <div class="rek-top">
+              <div class="rek-title">E-Wallet</div>
+              <div class="rek-logo"><img src="assets/img/bank/ovo.png" alt="OVO" onerror="this.replaceWith(this.alt)"></div>
+            </div>
+            <i class="bi bi-sim-fill rek-chip" aria-hidden="true"></i>
+            <div class="rek-label">Nomor E-Wallet</div>
+            <div class="rek-row">
+              <div class="rek-number">085331624441</div>
+              <button type="button" class="rek-copy" aria-label="Salin nomor OVO" onclick="copyRekening('085331624441', this)"><i class="bi bi-copy"></i> Copy</button>
+            </div>
+            <div class="rek-label">Nama Pemilik</div>
+            <div class="rek-owner">Rifqi Abdillah</div>
+          </div>
+
         </div>
 
-        <div class="row gy-4">
-
-          <div class="col-lg-4 col-md-6">
-            <div class="rekening-card">
-              <div class="rekening-bank">BANK BRI</div>
-              <div class="rekening-number">058701029704508</div>
-              <button class="btn btn-primary btn-sm" onclick="copyRekening('058701029704508', this)">
-                <i class="bi bi-copy"></i> Copy
-              </button>
-            </div>
-          </div>
-
-          <div class="col-lg-4 col-md-6">
-            <div class="rekening-card">
-              <div class="rekening-bank">LINE BANK</div>
-              <div class="rekening-number">13506230260</div>
-              <button class="btn btn-primary btn-sm" onclick="copyRekening('13506230260', this)">
-                <i class="bi bi-copy"></i> Copy
-              </button>
-            </div>
-          </div>
-
-          <div class="col-lg-4 col-md-6">
-            <div class="rekening-card">
-              <div class="rekening-bank">SEABANK</div>
-              <div class="rekening-number">901859686619</div>
-              <button class="btn btn-primary btn-sm" onclick="copyRekening('901859686619', this)">
-                <i class="bi bi-copy"></i> Copy
-              </button>
-            </div>
-          </div>
-
-          <div class="col-lg-4 col-md-6">
-            <div class="rekening-card">
-              <div class="rekening-bank">BANK BTN</div>
-              <div class="rekening-number">115501580007196</div>
-              <button class="btn btn-primary btn-sm" onclick="copyRekening('115501580007196', this)">
-                <i class="bi bi-copy"></i> Copy
-              </button>
-            </div>
-          </div>
-
-          <div class="col-lg-4 col-md-6">
-            <div class="rekening-card">
-              <div class="rekening-bank">GOPAY / SHOPEEPAY / DANA / OVO</div>
-              <div class="rekening-number">085331624441</div>
-              <button class="btn btn-primary btn-sm" onclick="copyRekening('085331624441', this)">
-                <i class="bi bi-copy"></i> Copy
-              </button>
-            </div>
-          </div>
-
-        </div>
-
-        <div id="copyAlert" class="alert alert-success copy-alert" role="alert">
-          Nomor berhasil disalin.
-        </div>
+        <div id="copyStatus" class="visually-hidden" role="status"></div>
 
       </div>
     </section>
@@ -182,19 +376,16 @@
   <script>
     function copyRekening(number, button) {
       navigator.clipboard.writeText(number).then(function () {
-        const originalText = button.innerHTML;
+        const status = document.getElementById('copyStatus');
         button.innerHTML = '<i class="bi bi-check2"></i> Copied';
-        button.classList.remove('btn-primary');
-        button.classList.add('btn-success');
+        button.classList.add('is-copied');
+        status.textContent = 'Nomor berhasil disalin.';
 
-        const alertBox = document.getElementById('copyAlert');
-        alertBox.style.display = 'block';
-
-        setTimeout(function () {
-          button.innerHTML = originalText;
-          button.classList.remove('btn-success');
-          button.classList.add('btn-primary');
-          alertBox.style.display = 'none';
+        clearTimeout(button.copyTimer);
+        button.copyTimer = setTimeout(function () {
+          button.innerHTML = '<i class="bi bi-copy"></i> Copy';
+          button.classList.remove('is-copied');
+          status.textContent = '';
         }, 1800);
       }).catch(function () {
         alert('Gagal menyalin nomor rekening.');
