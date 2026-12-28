@@ -1,4 +1,13 @@
-[{
+[
+  {
+    "id": "gallery-041",
+    "category": "campus",
+    "title": "Campus",
+    "description": "Inauguration Ceremony of the Student Election Commission (KPU) and Election Supervisory Board (BANWAS), Faculty of Engineering, Universitas Negeri Surabaya, 2026",
+    "image": "assets/img/gallery/041.webp",
+    "gallery": "portfolio-gallery-campus"
+  },
+  {
     "id": "gallery-040",
     "category": "teaching",
     "title": "Teaching",
@@ -6,7 +15,7 @@
     "image": "assets/img/gallery/040.jpeg",
     "gallery": "portfolio-gallery-teaching"
   },
-    {
+  {
     "id": "gallery-039",
     "category": "campus",
     "title": "Campus",
