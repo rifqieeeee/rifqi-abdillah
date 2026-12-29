@@ -1,5 +1,25 @@
 {
   "workshops": [
+        {
+      "title": "Internet of Things – Device and Hardware Discovery",
+      "issuer": "Samsung Electronics Indonesia",
+      "date": "Dec 2026"
+    },
+    {
+      "title": "Gemini Academy for Higher Education 2026",
+      "issuer": "Google for Education & REFO",
+      "date": "Nov 2026"
+    },
+    {
+      "title": "Code Kickstart – Python Programming",
+      "issuer": "Samsung Electronics Indonesia",
+      "date": "Oct 2026"
+    },
+    {
+      "title": "Workshop Drafting Paten 2026",
+      "issuer": "LPPM Universitas Negeri Surabaya",
+      "date": "Oct 2026"
+    },
     {
       "title": "Pelatihan Penyusunan LEDIK PIKOBE",
       "issuer": "APTIKOM",
