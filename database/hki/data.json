@@ -1,6 +1,6 @@
 {
   "hki": [
-        {
+    {
       "year": "2026",
       "title": "Website Rifqi Abdillah",
       "authors": "Rifqi Abdillah, S.Tr.T., M.Kom.",
@@ -11,7 +11,7 @@
     {
       "year": "2026",
       "title": "Website Lapangan Putro Agung",
-      "authors": "Rifqi Abdillah, S.Tr.T., M.Kom., Martini Dwi Endah Susanti dkk",
+      "authors": "Rifqi Abdillah, S.Tr.T., M.Kom., Martini Dwi Endah Susanti, et al.",
       "type": "Hak Cipta",
       "number_id": "EC002026228567",
       "institution": "Kemenkum RI"
@@ -27,7 +27,7 @@
     {
       "year": "2026",
       "title": "Tanya Dosen Episode 1 - Apa Itu Pemrograman Berbasis Platform",
-      "authors": "Rifqi Abdillah, S.Tr.T., M.Kom., Silvia Dwi Ariani dkk",
+      "authors": "Rifqi Abdillah, S.Tr.T., M.Kom., Silvia Dwi Ariani, et al.",
       "type": "Hak Cipta",
       "number_id": "EC002026206202",
       "institution": "Kemenkum RI"
@@ -35,7 +35,7 @@
     {
       "year": "2026",
       "title": "Tanya Dosen Episode 3 - Apakah AI akan Menggantikan Manusia",
-      "authors": "Rifqi Abdillah, S.Tr.T., M.Kom., Cantika Vioren Mahendra dkk",
+      "authors": "Rifqi Abdillah, S.Tr.T., M.Kom., Cantika Vioren Mahendra, et al.",
       "type": "Hak Cipta",
       "number_id": "EC002026206212",
       "institution": "Kemenkum RI"
@@ -49,9 +49,17 @@
       "institution": "Kemenkum RI"
     },
     {
+      "year": "2026",
+      "title": "KKNT UNESA Bangun Gapura Desa Ngrengket, Dorong UMKM dan Edukasi Anti-Bullying",
+      "authors": "Aprian Yogi Permana, Rahmalisa Salsabila, et al.",
+      "type": "Hak Cipta",
+      "number_id": "EC002026268981",
+      "institution": "Kemenkum RI"
+    },
+    {
       "year": "2025",
       "title": "Buku - Pemanfaatan IOT untuk Perangkat Disabilitas",
-      "authors": "Hanna Zakiyya, S.T., M.T., Ervin Yohannes, S.Kom., M.Kom., M.Sc., Ph.D dkk",
+      "authors": "Hanna Zakiyya, S.T., M.T., Ervin Yohannes, S.Kom., M.Kom., M.Sc., Ph.D., et al.",
       "type": "Hak Cipta",
       "number_id": "EC002026054491",
       "institution": "Kemenkum RI"
@@ -75,7 +83,7 @@
     {
       "year": "2022",
       "title": "Video Igluco – Alat Pengukuran Kadar Gula Darah Berdasarkan Data Sinyal Cahaya Pada Jari Tangan",
-      "authors": "Prof. Drs.Ec.Ir. Riyanarto Sarno, M.Sc.,Ph.D.,Kelly Rossa Sungkono, S.Kom, M.Kom dkk",
+      "authors": "Prof. Drs. Ec. Ir. Riyanarto Sarno, M.Sc., Ph.D., Kelly Rossa Sungkono, S.Kom., M.Kom., et al.",
       "type": "Hak Cipta",
       "number_id": "EC00202297282",
       "institution": "Kemenkumham RI"
@@ -83,7 +91,7 @@
     {
       "year": "2022",
       "title": "Video Ichol – Alat Pengukuran Kadar Kolesterol Berdasarkan Data Sinyal Cahaya Pada Jari Tangan",
-      "authors": "Prof. Drs.Ec.Ir. Riyanarto Sarno, M.Sc.,Ph.D.,Kelly Rossa Sungkono, S.Kom, M.Kom dkk",
+      "authors": "Prof. Drs. Ec. Ir. Riyanarto Sarno, M.Sc., Ph.D., Kelly Rossa Sungkono, S.Kom., M.Kom., et al.",
       "type": "Hak Cipta",
       "number_id": "EC00202297251",
       "institution": "Kemenkumham RI"
@@ -91,7 +99,7 @@
     {
       "year": "2022",
       "title": "Video Penggunaan Alat Ukur Kolesterol Berdasarkan Data Sinyal Cahaya Jari Tangan",
-      "authors": "Prof. Drs.Ec.Ir. Riyanarto Sarno, M.Sc.,Ph.D.,Kelly Rossa Sungkono, S.Kom, M.Kom dkk",
+      "authors": "Prof. Drs. Ec. Ir. Riyanarto Sarno, M.Sc., Ph.D., Kelly Rossa Sungkono, S.Kom., M.Kom., et al.",
       "type": "Hak Cipta",
       "number_id": "EC00202383168",
       "institution": "Kemenkumham RI"
@@ -99,7 +107,7 @@
     {
       "year": "2022",
       "title": "Video Penggunaan Alat Ukur Gula Darah Berdasarkan Data Sinyal Cahaya Jari Tangan",
-      "authors": "Prof. Drs.Ec.Ir. Riyanarto Sarno, M.Sc.,Ph.D.,Kelly Rossa Sungkono, S.Kom, M.Kom dkk",
+      "authors": "Prof. Drs. Ec. Ir. Riyanarto Sarno, M.Sc., Ph.D., Kelly Rossa Sungkono, S.Kom., M.Kom., et al.",
       "type": "Hak Cipta",
       "number_id": "EC00202383167",
       "institution": "Kemenkumham RI"
@@ -107,7 +115,7 @@
     {
       "year": "2022",
       "title": "Video Penggunaan Alat Ukur Tekanan Darah Sistolik Diastolik Berdasarkan Data Sinyal Cahaya Jari Tangan",
-      "authors": "Prof. Drs.Ec.Ir. Riyanarto Sarno, M.Sc.,Ph.D.,Kelly Rossa Sungkono, S.Kom, M.Kom dkk",
+      "authors": "Prof. Drs. Ec. Ir. Riyanarto Sarno, M.Sc., Ph.D., Kelly Rossa Sungkono, S.Kom., M.Kom., et al.",
       "type": "Hak Cipta",
       "number_id": "EC00202383166",
       "institution": "Kemenkumham RI"
@@ -115,7 +123,7 @@
     {
       "year": "2022",
       "title": "Modul Pengukuran Kadar Kolesterol Berdasarkan Data Sinyal Cahaya pada Jari Tangan",
-      "authors": "Prof. Drs.Ec.Ir. Riyanarto Sarno, M.Sc.,Ph.D.,Kelly Rossa Sungkono, S.Kom, M.Kom dkk",
+      "authors": "Prof. Drs. Ec. Ir. Riyanarto Sarno, M.Sc., Ph.D., Kelly Rossa Sungkono, S.Kom., M.Kom., et al.",
       "type": "Hak Cipta",
       "number_id": "EC00202213973",
       "institution": "Kemenkumham RI"
@@ -123,7 +131,7 @@
     {
       "year": "2022",
       "title": "Modul Pengukuran Kadar Glukosa Berdasarkan Gelombang Cahaya pada Jari Tangan",
-      "authors": "Prof. Drs.Ec.Ir. Riyanarto Sarno, M.Sc.,Ph.D.,Kelly Rossa Sungkono, S.Kom, M.Kom dkk",
+      "authors": "Prof. Drs. Ec. Ir. Riyanarto Sarno, M.Sc., Ph.D., Kelly Rossa Sungkono, S.Kom., M.Kom., et al.",
       "type": "Hak Cipta",
       "number_id": "EC00202213834",
       "institution": "Kemenkumham RI"
@@ -131,7 +139,7 @@
     {
       "year": "2022",
       "title": "Modul Pengukuran Tekanan Darah Sistolik dan Diastolik Berdasarkan Sinyal Photoplethysmography pada Jari Tangan",
-      "authors": "Prof. Drs.Ec.Ir. Riyanarto Sarno, M.Sc.,Ph.D.,Kelly Rossa Sungkono, S.Kom, M.Kom dkk",
+      "authors": "Prof. Drs. Ec. Ir. Riyanarto Sarno, M.Sc., Ph.D., Kelly Rossa Sungkono, S.Kom., M.Kom., et al.",
       "type": "Hak Cipta",
       "number_id": "EC00202213929",
       "institution": "Kemenkumham RI"
@@ -139,7 +147,7 @@
     {
       "year": "2022",
       "title": "Modul Aplikasi Non-Invasive Continuous Glucose Monitoring untuk Pemantauan Kadar Gula Darah secara Kontinu dan Periodik",
-      "authors": "Prof. Drs.Ec.Ir. Riyanarto Sarno, M.Sc.,Ph.D.,Kelly Rossa Sungkono, S.Kom, M.Kom dkk",
+      "authors": "Prof. Drs. Ec. Ir. Riyanarto Sarno, M.Sc., Ph.D., Kelly Rossa Sungkono, S.Kom., M.Kom., et al.",
       "type": "Hak Cipta",
       "number_id": "EC00202299161",
       "institution": "Kemenkumham RI"
